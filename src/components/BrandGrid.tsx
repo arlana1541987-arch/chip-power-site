@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { brands, type CarBrand, type CarModel, type EnginePrice } from "@/data/cars";
 import { BrandMark } from "./BrandMark";
+import { MercedesCatalog } from "./MercedesCatalog";
 import { formatRub } from "@/lib/format";
 
 type Step = "model" | "engine" | "price";
@@ -61,7 +62,11 @@ export function BrandGrid() {
         ))}
       </div>
 
-      {open && brand && (
+      {open && brand?.slug === "mercedes" && (
+        <MercedesCatalog brand={brand} onClose={close} />
+      )}
+
+      {open && brand && brand.slug !== "mercedes" && (
         <div
           className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-3 backdrop-blur-sm sm:items-center sm:p-6"
           onClick={close}

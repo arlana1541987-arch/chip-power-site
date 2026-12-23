@@ -7,12 +7,16 @@ const COMPANY_EMAIL = "info@chip-tuning-spb.ru";
 export function ApplicationForm() {
   const [status, setStatus] = useState<"idle" | "sent">("idle");
   const [form, setForm] = useState({
-    name: "", phone: "", brand: "", model: "", year: "", engine: "", comment: "", agree: true,
+    name: "", phone: "", brand: "", model: "", generation: "", year: "", engine: "", comment: "", agree: true,
   });
 
   const brandObj = brands.find(b => b.slug === form.brand);
   const models = brandObj?.models ?? [];
-  const engines = models.find(m => m.model === form.model)?.engines ?? [];
+  const selectedModel = models.find(m => m.model === form.model);
+  const generations = selectedModel?.generations ?? [];
+  const engines = generations.length
+    ? (generations.find(g => g.name === form.generation)?.engines ?? [])
+    : (selectedModel?.engines ?? []);
 
   function set<K extends keyof typeof form>(k: K, v: (typeof form)[K]) {
     setForm(f => ({ ...f, [k]: v }));
@@ -27,6 +31,7 @@ export function ApplicationForm() {
       `Телефон: ${form.phone}`,
       `Марка: ${brandObj?.name ?? form.brand}`,
       `Модель: ${form.model}`,
+      form.generation ? `Поколение: ${form.generation}` : "",
       `Год выпуска: ${form.year}`,
       `Двигатель: ${form.engine}`,
       `Комментарий: ${form.comment}`,
@@ -52,23 +57,31 @@ export function ApplicationForm() {
         </Field>
 
         <Field label="Марка авто *">
-          <select required value={form.brand} onChange={e => { set("brand", e.target.value); set("model", ""); set("engine", ""); }} className={input}>
+          <select required value={form.brand} onChange={e => { set("brand", e.target.value); set("model", ""); set("generation", ""); set("engine", ""); }} className={input}>
             <option value="">Выберите марку</option>
             {brands.map(b => <option key={b.slug} value={b.slug}>{b.name}</option>)}
           </select>
         </Field>
         <Field label="Модель *">
-          <select required value={form.model} onChange={e => { set("model", e.target.value); set("engine", ""); }} disabled={!brandObj} className={input}>
+          <select required value={form.model} onChange={e => { set("model", e.target.value); set("generation", ""); set("engine", ""); }} disabled={!brandObj} className={input}>
             <option value="">Выберите модель</option>
             {models.map(m => <option key={m.model} value={m.model}>{m.model}</option>)}
           </select>
         </Field>
+        {generations.length > 0 && (
+          <Field label="Поколение *">
+            <select required value={form.generation} onChange={e => { set("generation", e.target.value); set("engine", ""); }} disabled={!form.model} className={input}>
+              <option value="">Выберите поколение</option>
+              {generations.map(g => <option key={g.name} value={g.name}>{g.name}</option>)}
+            </select>
+          </Field>
+        )}
 
         <Field label="Год выпуска *">
           <input required type="number" min="1990" max={new Date().getFullYear()} value={form.year} onChange={e => set("year", e.target.value)} placeholder="2020" className={input} />
         </Field>
         <Field label="Двигатель *">
-          <select required value={form.engine} onChange={e => set("engine", e.target.value)} disabled={!form.model} className={input}>
+          <select required value={form.engine} onChange={e => set("engine", e.target.value)} disabled={!form.model || (generations.length > 0 && !form.generation)} className={input}>
             <option value="">Выберите двигатель</option>
             {engines.map(en => <option key={en.engine} value={en.engine}>{en.engine}</option>)}
           </select>

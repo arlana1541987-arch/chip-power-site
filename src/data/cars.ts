@@ -1,4 +1,5 @@
 import { brandCatalog } from "./brandCatalog";
+import { mercedesModels } from "./mercedesPrices";
 
 export type EnginePrice = {
   engine: string;
@@ -6,9 +7,15 @@ export type EnginePrice = {
   stage2?: number;
 };
 
+export type CarGeneration = {
+  name: string;
+  engines: EnginePrice[];
+};
+
 export type CarModel = {
   model: string;
   engines: EnginePrice[];
+  generations?: CarGeneration[];
 };
 
 export type CarBrand = {
@@ -94,23 +101,7 @@ const legacyList: { slug: string; color: string; models: CarModel[] }[] = [
   {
     slug: "mercedes",
     color: "#00adef",
-    models: [
-      { model: "C-Class (W205)", engines: [
-        { engine: "C180 1.6T (156 л.с.)", stage1: 17000, stage2: 25000 },
-        { engine: "C200 2.0T (184 л.с.)", stage1: 19000, stage2: 27000 },
-        { engine: "C250 2.0T (211 л.с.)", stage1: 20000, stage2: 29000 },
-        { engine: "C220d 2.1d (170 л.с.)", stage1: 18000, stage2: 26000 },
-      ]},
-      { model: "E-Class (W213)", engines: [
-        { engine: "E200 2.0T (184 л.с.)", stage1: 20000, stage2: 29000 },
-        { engine: "E300 2.0T (245 л.с.)", stage1: 22000, stage2: 31000 },
-        { engine: "E400 3.0T (333 л.с.)", stage1: 26000, stage2: 37000 },
-      ]},
-      { model: "GLE (W166)", engines: [
-        { engine: "GLE 400 3.0T (333 л.с.)", stage1: 27000, stage2: 38000 },
-        { engine: "GLE 350d 3.0d (258 л.с.)", stage1: 24000, stage2: 34000 },
-      ]},
-    ],
+    models: mercedesModels,
   },
   {
     slug: "volkswagen",

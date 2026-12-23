@@ -5,11 +5,19 @@ import { formatRub } from "@/lib/format";
 export function CarSelector() {
   const [brandSlug, setBrandSlug] = useState("");
   const [model, setModel] = useState("");
+  const [generation, setGeneration] = useState("");
   const [engine, setEngine] = useState("");
 
   const brand = useMemo(() => brands.find(b => b.slug === brandSlug), [brandSlug]);
   const models = brand?.models ?? [];
-  const engines = useMemo(() => models.find(m => m.model === model)?.engines ?? [], [models, model]);
+  const selectedModel = models.find(m => m.model === model);
+  const generations = selectedModel?.generations ?? [];
+  const engines = useMemo(() => {
+    if (generations.length) {
+      return generations.find(g => g.name === generation)?.engines ?? [];
+    }
+    return selectedModel?.engines ?? [];
+  }, [generations, generation, selectedModel]);
   const priceRow = engines.find(e => e.engine === engine);
 
   return (
@@ -22,13 +30,17 @@ export function CarSelector() {
         <h3 className="mt-3 text-2xl md:text-3xl font-bold">Узнайте стоимость чип-тюнинга</h3>
         <p className="mt-1 text-muted-foreground text-sm">Выберите марку, модель и двигатель — получите цену за 5 секунд.</p>
       </div>
-      <div className="grid gap-3 md:grid-cols-3">
-        <Select label="Марка" value={brandSlug} onChange={(v) => { setBrandSlug(v); setModel(""); setEngine(""); }}
+      <div className={`grid gap-3 ${generations.length ? "md:grid-cols-4" : "md:grid-cols-3"}`}>
+        <Select label="Марка" value={brandSlug} onChange={(v) => { setBrandSlug(v); setModel(""); setGeneration(""); setEngine(""); }}
           options={brands.map(b => ({ value: b.slug, label: b.name }))} placeholder="Выберите марку" />
-        <Select label="Модель" value={model} onChange={(v) => { setModel(v); setEngine(""); }}
+        <Select label="Модель" value={model} onChange={(v) => { setModel(v); setGeneration(""); setEngine(""); }}
           options={models.map(m => ({ value: m.model, label: m.model }))} placeholder="Выберите модель" disabled={!brand} />
+        {generations.length > 0 && (
+          <Select label="Поколение" value={generation} onChange={(v) => { setGeneration(v); setEngine(""); }}
+            options={generations.map(g => ({ value: g.name, label: g.name }))} placeholder="Выберите поколение" disabled={!model} />
+        )}
         <Select label="Двигатель" value={engine} onChange={setEngine}
-          options={engines.map(e => ({ value: e.engine, label: e.engine }))} placeholder="Выберите двигатель" disabled={!model} />
+          options={engines.map(e => ({ value: e.engine, label: e.engine }))} placeholder="Выберите двигатель" disabled={!model || (generations.length > 0 && !generation)} />
       </div>
 
       {priceRow && (

@@ -6,8 +6,32 @@ type Step = "model" | "generation" | "engine" | "price";
 
 const PHONE_HREF = "tel:+78121234567";
 
+type CompareRow = {
+  param: string;
+  stock: string;
+  tuned: string;
+  diff: string;
+};
+
+const A160_CDI_W169_COMPARE: Record<"stage1" | "stage2", CompareRow[]> = {
+  stage1: [
+    { param: "Объем двигателя", stock: "2.0 M640", tuned: "", diff: "" },
+    { param: "Мощность", stock: "82 л.с.", tuned: "138 л.с.", diff: "+56 л.с." },
+    { param: "Крутящий момент", stock: "180 Нм", tuned: "310 Нм", diff: "+130 Нм" },
+  ],
+  stage2: [
+    { param: "Объем двигателя", stock: "2.0 M640", tuned: "", diff: "" },
+    { param: "Мощность", stock: "82 л.с.", tuned: "-", diff: "-" },
+    { param: "Крутящий момент", stock: "180 Нм", tuned: "-", diff: "-" },
+  ],
+};
+
 function prettyGeneration(name: string) {
   return name.replace(/^(\S+)\s+-\s+/, "$1 ");
+}
+
+function isA160CdiW169(generation: CarGeneration | null, engine: EnginePrice | null) {
+  return Boolean(generation?.name.startsWith("W169") && engine?.engine === "A160 CDI 82 л.с");
 }
 
 export function MercedesCatalog({
@@ -203,6 +227,37 @@ export function MercedesCatalog({
               </button>
             </div>
 
+            {isA160CdiW169(generation, engine) && (
+              <div className="space-y-3">
+                <div className="overflow-x-auto rounded-lg">
+                  <table className="w-full border-collapse text-center text-xs text-black sm:text-sm">
+                    <thead>
+                      <tr className="bg-black text-white">
+                        <th className="px-1.5 py-2 font-semibold sm:px-4 sm:py-3">Параметр</th>
+                        <th className="px-1.5 py-2 font-semibold sm:px-4 sm:py-3">Заводские</th>
+                        <th className="px-1.5 py-2 font-semibold sm:px-4 sm:py-3">Тюнинг*</th>
+                        <th className="px-1.5 py-2 font-semibold sm:px-4 sm:py-3">Разница</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {A160_CDI_W169_COMPARE[stage].map((row) => (
+                        <tr key={row.param} className="bg-neutral-200">
+                          <td className="px-1.5 py-2 sm:px-4 sm:py-3">{row.param}</td>
+                          <td className="px-1.5 py-2 sm:px-4 sm:py-3">{row.stock}</td>
+                          <td className="px-1.5 py-2 sm:px-4 sm:py-3">{row.tuned}</td>
+                          <td className="px-1.5 py-2 font-semibold text-red-600 sm:px-4 sm:py-3">{row.diff}</td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+                <p className="rounded-lg bg-neutral-300 px-4 py-3 text-sm text-black">
+                  *Вышеуказанные показатели гарантируются только при условии заправки качественного топлива и на
+                  полностью исправном, своевременно обслуживаемом автомобиле.
+                </p>
+              </div>
+            )}
+
             <div className="rounded-md bg-black px-5 py-4 text-white md:flex md:items-center md:justify-between">
               <div className="text-2xl font-semibold">
                 {stage === "stage1" ? (
@@ -229,7 +284,7 @@ export function MercedesCatalog({
             </div>
 
             <div>
-              <h3 className="border-b-2 border-red-600 pb-1 text-xl font-semibold">Включено в стоимость:</h3>
+              <h3 className="border-b-2 border-red-600 pb-1 text-xl font-semibold">В результате:</h3>
               <ul className="mt-4 grid gap-3 sm:grid-cols-3">
                 {[
                   "Выше тяга — прирост момента с низких оборотов",

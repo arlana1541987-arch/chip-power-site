@@ -72,10 +72,10 @@ export function MercedesCatalog({
   }
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-white text-neutral-900">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-white text-black">
       <div className="mx-auto max-w-6xl px-4 py-6 md:px-6">
         <div className="mb-4 flex items-center justify-between gap-3">
-          <div className="text-sm text-blue-700">
+          <div className="text-sm text-black">
             <button type="button" onClick={onClose} className="hover:underline">
               Чип тюнинг
             </button>
@@ -97,7 +97,7 @@ export function MercedesCatalog({
           <button
             type="button"
             onClick={onClose}
-            className="rounded-md border border-neutral-300 px-3 py-1.5 text-sm text-neutral-600 hover:bg-neutral-50"
+            className="rounded-md border border-neutral-300 px-3 py-1.5 text-sm text-black hover:bg-neutral-50"
           >
             Закрыть
           </button>
@@ -150,7 +150,7 @@ export function MercedesCatalog({
                   setStep(item.engines.length === 1 ? "price" : "engine");
                   if (item.engines.length === 1) setEngine(item.engines[0]);
                 }}
-                className="rounded-lg bg-neutral-200 px-5 py-3 text-left text-[15px] text-blue-800 transition hover:bg-neutral-300"
+                className="rounded-lg bg-neutral-200 px-5 py-3 text-left text-[15px] text-black transition hover:bg-neutral-300"
               >
                 Mercedes {model?.model} {prettyGeneration(item.name)}
               </button>
@@ -169,12 +169,12 @@ export function MercedesCatalog({
                   setStage("stage1");
                   setStep("price");
                 }}
-                className="flex items-center justify-between gap-4 rounded-lg bg-neutral-200 px-5 py-3 text-left text-[15px] text-blue-800 transition hover:bg-neutral-300"
+                className="flex items-center justify-between gap-4 rounded-lg bg-neutral-200 px-5 py-3 text-left text-[15px] text-black transition hover:bg-neutral-300"
               >
                 <span>
                   Mercedes {model?.model} {prettyGeneration(generation?.name ?? "").split(" ")[0]} {item.engine}
                 </span>
-                <span className="shrink-0 text-sm font-semibold text-neutral-800">{formatRub(item.stage1)}</span>
+                <span className="shrink-0 text-sm font-semibold text-black">{formatRub(item.stage1)}</span>
               </button>
             ))}
           </div>
@@ -203,7 +203,7 @@ export function MercedesCatalog({
               </button>
             </div>
 
-            <div className="rounded-md bg-[#1d4f91] px-5 py-4 text-white md:flex md:items-center md:justify-between">
+            <div className="rounded-md bg-black px-5 py-4 text-white md:flex md:items-center md:justify-between">
               <div className="text-2xl font-semibold">
                 {stage === "stage1" ? (
                   <>Стоимость: {formatRub(engine.stage1)}</>

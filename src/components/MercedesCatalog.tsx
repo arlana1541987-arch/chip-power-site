@@ -10,18 +10,6 @@ function prettyGeneration(name: string) {
   return name.replace(/^(\S+)\s+-\s+/, "$1 ");
 }
 
-function modelImage(model: string) {
-  return `/mercedes/${model.toLowerCase().replace(/\s+/g, "-")}.jpg`;
-}
-
-function catalogImage(model: string | undefined, generation: CarGeneration | null) {
-  const gen = generation?.name ?? "";
-  if (gen.startsWith("W169")) return "/mercedes/a-w169.jpg";
-  if (gen.startsWith("W176")) return "/mercedes/a-w176.jpg";
-  if (gen.startsWith("W177")) return "/mercedes/a-w177.jpg";
-  return model ? modelImage(model) : "/brands/mercedes-benz.png";
-}
-
 export function MercedesCatalog({
   brand,
   onClose,
@@ -37,7 +25,6 @@ export function MercedesCatalog({
 
   const generations = model?.generations ?? [];
   const engines = generation?.engines ?? [];
-  const photo = catalogImage(model?.model, generation);
 
   const title = useMemo(() => {
     if (step === "model") return "Чип тюнинг Mercedes в Санкт-Петербурге";
@@ -143,64 +130,53 @@ export function MercedesCatalog({
                 key={item.model}
                 type="button"
                 onClick={() => openModel(item)}
-                className="flex min-h-[168px] flex-col items-center justify-center rounded-xl border border-neutral-300 bg-white px-3 py-4 text-center shadow-sm transition hover:border-neutral-500 hover:shadow-md"
+                className="flex min-h-[132px] flex-col items-center justify-center rounded-xl border border-neutral-300 bg-white px-3 py-5 text-center shadow-sm transition hover:border-neutral-500 hover:shadow-md"
               >
-                <img
-                  src={modelImage(item.model)}
-                  alt={item.model}
-                  className="h-24 w-full object-contain"
-                />
-                <span className="mt-3 text-sm font-semibold uppercase tracking-wide">{item.model}</span>
+                <span className="text-sm font-semibold uppercase tracking-wide">{item.model}</span>
               </button>
             ))}
           </div>
         )}
 
         {step === "generation" && (
-          <div className="grid items-center gap-8 md:grid-cols-[minmax(0,280px)_1fr]">
-            <img src={photo} alt={model?.model} className="mx-auto w-full max-w-sm object-contain" />
-            <div className="flex flex-col gap-3">
-              {generations.map((item) => (
-                <button
-                  key={item.name}
-                  type="button"
-                  onClick={() => {
-                    setGeneration(item);
-                    setEngine(null);
-                    setStep(item.engines.length === 1 ? "price" : "engine");
-                    if (item.engines.length === 1) setEngine(item.engines[0]);
-                  }}
-                  className="rounded-lg bg-neutral-200 px-5 py-3 text-left text-[15px] text-blue-800 transition hover:bg-neutral-300"
-                >
-                  Mercedes {model?.model} {prettyGeneration(item.name)}
-                </button>
-              ))}
-            </div>
+          <div className="mx-auto flex max-w-3xl flex-col gap-3">
+            {generations.map((item) => (
+              <button
+                key={item.name}
+                type="button"
+                onClick={() => {
+                  setGeneration(item);
+                  setEngine(null);
+                  setStep(item.engines.length === 1 ? "price" : "engine");
+                  if (item.engines.length === 1) setEngine(item.engines[0]);
+                }}
+                className="rounded-lg bg-neutral-200 px-5 py-3 text-left text-[15px] text-blue-800 transition hover:bg-neutral-300"
+              >
+                Mercedes {model?.model} {prettyGeneration(item.name)}
+              </button>
+            ))}
           </div>
         )}
 
         {step === "engine" && (
-          <div className="grid items-start gap-8 md:grid-cols-[minmax(0,280px)_1fr]">
-            <img src={photo} alt={model?.model} className="mx-auto w-full max-w-sm object-contain" />
-            <div className="flex flex-col gap-3">
-              {engines.map((item) => (
-                <button
-                  key={item.engine}
-                  type="button"
-                  onClick={() => {
-                    setEngine(item);
-                    setStage("stage1");
-                    setStep("price");
-                  }}
-                  className="flex items-center justify-between gap-4 rounded-lg bg-neutral-200 px-5 py-3 text-left text-[15px] text-blue-800 transition hover:bg-neutral-300"
-                >
-                  <span>
-                    Mercedes {model?.model} {prettyGeneration(generation?.name ?? "").split(" ")[0]} {item.engine}
-                  </span>
-                  <span className="shrink-0 text-sm font-semibold text-neutral-800">{formatRub(item.stage1)}</span>
-                </button>
-              ))}
-            </div>
+          <div className="mx-auto flex max-w-3xl flex-col gap-3">
+            {engines.map((item) => (
+              <button
+                key={item.engine}
+                type="button"
+                onClick={() => {
+                  setEngine(item);
+                  setStage("stage1");
+                  setStep("price");
+                }}
+                className="flex items-center justify-between gap-4 rounded-lg bg-neutral-200 px-5 py-3 text-left text-[15px] text-blue-800 transition hover:bg-neutral-300"
+              >
+                <span>
+                  Mercedes {model?.model} {prettyGeneration(generation?.name ?? "").split(" ")[0]} {item.engine}
+                </span>
+                <span className="shrink-0 text-sm font-semibold text-neutral-800">{formatRub(item.stage1)}</span>
+              </button>
+            ))}
           </div>
         )}
 
@@ -268,8 +244,6 @@ export function MercedesCatalog({
             </div>
           </div>
         )}
-
-        <p className="mt-10 text-xs text-neutral-400">Фото моделей: Wikimedia Commons</p>
       </div>
     </div>
   );

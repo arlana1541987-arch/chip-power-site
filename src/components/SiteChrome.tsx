@@ -18,6 +18,7 @@ export function SiteHeader() {
           <a href={sitePath("#calc")} className="hover:text-primary">Калькулятор</a>
           <a href={sitePath("#brands")} className="hover:text-primary">Марки</a>
           <a href={sitePath("#about")} className="hover:text-primary">О нас</a>
+          <a href={sitePath("#reviews")} className="hover:text-primary">Отзывы</a>
           <a href={sitePath("#zayavka")} className="hover:text-primary">Заявка</a>
           <a href={sitePath("#contacts")} className="hover:text-primary">Контакты</a>
         </nav>

@@ -1,4 +1,4 @@
-﻿марка;модель;поколение;двигатель;цена Stage 1;url
+марка;модель;поколение;двигатель;цена Stage 1;url
 Mercedes;A-class;W169 - 2004 - 2012;A160 CDI 82 л.с;16000;https://chip-tyuning-spb-78.ru/chip-tyuning-Mercedes-A-class-W169-A160-CDI-82-l-s
 Mercedes;A-class;W169 - 2004 - 2012;A180 CDI 109 л.с;17800;https://chip-tyuning-spb-78.ru/chip-tyuning-Mercedes-A-class-W169-A180-CDI-109-l-s
 Mercedes;A-class;W169 - 2004 - 2012;A200 CDI 140 л.с;17800;https://chip-tyuning-spb-78.ru/chip-tyuning-Mercedes-A-class-W169-A200-CDI-140-l-s
@@ -131,3 +131,23 @@ Mercedes;G-class;W463 - 2002 - 2018;G55 354 л.с;27800;https://chip-tyuning-spb
 Mercedes;G-class;W463 - 2002 - 2018;G55 AMG;24800;https://chip-tyuning-spb-78.ru/chip-tyuning-Mercedes-G-class-W463-G55-AMG-500-l-s
 Mercedes;G-class;W463 - 2002 - 2018;G63 AMG;57800;https://chip-tyuning-spb-78.ru/chip-tyuning-Mercedes-G-class-W463-G63-AMG-544-l-s
 Mercedes;G-class;W463 - 2002 - 2018;G65 AMG;67800;https://chip-tyuning-spb-78.ru/chip-tyuning-Mercedes-G-class-W463-G65-AMG-612-l-s
+Mazda;BT-50;;2.2 TD 150 л.с;14800;https://chip-tyuning-spb-78.ru/chip-tyuning-Mazda-BT-50-2-2-TD-150-l-s
+Mazda;BT-50;;2.5 MZR-CD 143 л.с;11800;https://chip-tyuning-spb-78.ru/chip-tyuning-Mazda-BT-50-2-5-MZR-CD-143-l-s
+Mazda;BT-50;;3.0 TD 156 л.с;11800;https://chip-tyuning-spb-78.ru/chip-tyuning-Mazda-BT-50-3-0-TD-156-l-s
+Mazda;BT-50;;3.2 TD 200 л.с;13800;https://chip-tyuning-spb-78.ru/chip-tyuning-Mazda-BT-50-3-2-TD--200-l-s
+Mazda;CX-3;;1.5 Skyactiv-D 105 л.с;15000;https://chip-tyuning-spb-78.ru/chip-tyuning-Mazda-CX-3-1-5-Skyactiv-D-105-l-s
+Mazda;CX-3;;1.8D 116 л.с;17800;https://chip-tyuning-spb-78.ru/chip-tyuning-mazda-cx-3-1-8d-116
+Mazda;CX-3;;2.0 150 л.с;14000;https://chip-tyuning-spb-78.ru/chip-tyuning-Mazda-CX-3-2-0-150-l-s
+Mazda;CX-3;;2.0 Skyactiv-G 120 л.с;15000;https://chip-tyuning-spb-78.ru/chip-tyuning-Mazda-CX-3-2-0-Skyactiv-G-120-l-s
+Mazda;CX-5;KE - 2011 - 2017;2.0 150 л.с;15000;https://chip-tyuning-spb-78.ru/chip-tyuning-Mazda-CX-5-KE-2-0-150-l-s
+Mazda;CX-5;KE - 2011 - 2017;2.0 155 л.с;15000;https://chip-tyuning-spb-78.ru/chip-tyuning-Mazda-CX-5-KE-2-0-155-l-s
+Mazda;CX-5;KE - 2011 - 2017;2.0 160 л.с;15000;https://chip-tyuning-spb-78.ru/chip-tyuning-Mazda-CX-5-KE-2-0-160-l-s
+Mazda;CX-5;KE - 2011 - 2017;2.0 Skyactiv-G 145 л.с;15000;https://chip-tyuning-spb-78.ru/chip-tyuning-Mazda-CX-5-KE-2-0-Skyactiv-G-145-l-s
+Mazda;CX-5;KE - 2011 - 2017;2.0 Skyactiv-G 165 л.с;15000;https://chip-tyuning-spb-78.ru/chip-tyuning-Mazda-CX-5-KE-2-0-Skyactiv-G-165-l-s
+Mazda;CX-5;KE - 2011 - 2017;2.2 Skyactiv-D 150 л.с;15000;https://chip-tyuning-spb-78.ru/chip-tyuning-Mazda-CX-5-KE-2-2-Skyactiv-D-150-l-s
+Mazda;CX-5;KE - 2011 - 2017;2.2 Skyactiv-D 175 л.с;15000;https://chip-tyuning-spb-78.ru/chip-tyuning-Mazda-CX-5-KE-2-2-Skyactiv-D-175-l-s
+Mazda;CX-5;KE - 2011 - 2017;2.5 184 л.с;15000;https://chip-tyuning-spb-78.ru/chip-tyuning-Mazda-CX-5-KE-2-5-184-l-s
+Mazda;CX-5;KE - 2011 - 2017;2.5 192 л.с;15000;https://chip-tyuning-spb-78.ru/chip-tyuning-Mazda-CX-5-KE-2-5-192-l-s
+Mazda;CX-5;KF - 2017 - 2020;2.0 150 л.с;15000;https://chip-tyuning-spb-78.ru/chip-tyuning-Mazda-CX-5-KF-2-0-150-l-s
+Mazda;CX-5;KF - 2017 - 2020;2.2 Skyactiv-D 150 л.с;15000;https://chip-tyuning-spb-78.ru/chip-tyuning-Mazda-CX-5-KF-2-2-Skyactiv-D-150-l-s
+Mazda;CX-5;KF - 2017 - 2020;2.5 Skyactiv-G 192 л.с;15000;https://chip-tyuning-spb-78.ru/chip-tyuning-Mazda-CX-5-KF-2-5-Skyactiv-G-192-l-s

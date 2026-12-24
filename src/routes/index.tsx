@@ -5,6 +5,7 @@ import { CarSelector } from "@/components/CarSelector";
 import { BrandGrid } from "@/components/BrandGrid";
 import { ApplicationForm } from "@/components/ApplicationForm";
 import { CookieBanner } from "@/components/CookieBanner";
+import { ReviewsCarousel } from "@/components/ReviewsCarousel";
 import { SiteHeader, SiteFooter } from "@/components/SiteChrome";
 
 export const Route = createFileRoute("/")({
@@ -135,6 +136,16 @@ function Home() {
       {/* Application form */}
       <section id="zayavka" className="mx-auto max-w-3xl px-4 py-16 md:px-6">
         <ApplicationForm />
+      </section>
+
+      {/* Reviews */}
+      <section id="reviews" className="mx-auto max-w-7xl scroll-mt-24 px-4 py-16 md:px-6">
+        <div className="mb-8">
+          <div className="text-xs uppercase tracking-widest text-primary">Отзывы</div>
+          <h2 className="mt-2 text-3xl font-bold md:text-4xl">Что говорят владельцы после прошивки</h2>
+          <p className="mt-2 text-muted-foreground">Здесь появятся отзывы клиентов CHIP·POWER.</p>
+        </div>
+        <ReviewsCarousel />
       </section>
 
       <SiteFooter />

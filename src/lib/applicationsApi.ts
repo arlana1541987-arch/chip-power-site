@@ -2,7 +2,7 @@ import type { Application, ApplicationInput, ApplicationStatus } from "@/lib/app
 import { getSiteBase } from "@/lib/siteBase";
 
 const LOCAL_KEY = "chip-power-applications";
-const COMPANY_EMAIL = "info@chip-tuning-spb.ru";
+const COMPANY_EMAIL = "4listspb@gmail.com";
 
 function apiUrl(path: string): string {
   return `${getSiteBase()}${path.replace(/^\//, "")}`;

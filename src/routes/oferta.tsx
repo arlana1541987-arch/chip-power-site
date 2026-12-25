@@ -56,7 +56,7 @@ function OfertaPage() {
         </Section>
 
         <Section title="7. Реквизиты">
-          Полные реквизиты Исполнителя предоставляются по запросу. Контакты: info@chip-tuning-spb.ru, +7 (812) 123-45-67.
+          Полные реквизиты Исполнителя предоставляются по запросу. Контакты: 4listspb@gmail.com, +7 (812) 123-45-67.
         </Section>
       </article>
       <SiteFooter />

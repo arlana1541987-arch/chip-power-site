@@ -45,7 +45,7 @@ export function SiteFooter() {
           <ul className="space-y-1.5 text-sm text-muted-foreground">
             <li>СПб, ул. Автомобильная, 12</li>
             <li><a href="tel:+78121234567" className="hover:text-primary">+7 (812) 123-45-67</a></li>
-            <li><a href="mailto:info@chip-tuning-spb.ru" className="hover:text-primary">info@chip-tuning-spb.ru</a></li>
+            <li><a href="mailto:4listspb@gmail.com" className="hover:text-primary">4listspb@gmail.com</a></li>
             <li>Ежедневно 10:00 – 21:00</li>
           </ul>
         </div>

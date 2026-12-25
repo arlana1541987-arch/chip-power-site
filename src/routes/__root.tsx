@@ -78,7 +78,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "CHIP·POWER — Чип-тюнинг в СПб" },
-      { name: "description", content: "Профессиональный чип-тюнинг автомобилей в Санкт-Петербурге. Прирост мощности до 40%, гарантия 24 месяца." },
+      { name: "description", content: "Профессиональный чип-тюнинг автомобилей в Санкт-Петербурге. Прирост мощности до 40%, гарантия 6 месяцев." },
       { property: "og:title", content: "CHIP·POWER — Чип-тюнинг в СПб" },
       { property: "og:description", content: "Прошивка ЭБУ Stage 1/2 с гарантией." },
       { property: "og:type", content: "website" },

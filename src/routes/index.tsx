@@ -49,7 +49,7 @@ function Home() {
               <a href="#zayavka" className="rounded-xl border border-border bg-background/60 px-6 py-3.5 font-semibold backdrop-blur hover:border-primary">Оставить заявку</a>
             </div>
             <div className="mt-10 grid max-w-lg grid-cols-3 gap-4">
-              {[["8 000+", "авто прошито"], ["10 лет", "на рынке"], ["24 мес", "гарантии"]].map(([a,b]) => (
+              {[["8 000+", "авто прошито"], ["10 лет", "на рынке"], ["6 мес", "гарантии"]].map(([a,b]) => (
                 <div key={b} className="rounded-xl border border-border bg-background/40 p-3 backdrop-blur">
                   <div className="text-gradient-fire text-2xl font-bold">{a}</div>
                   <div className="text-xs text-muted-foreground">{b}</div>
@@ -93,7 +93,7 @@ function Home() {
             </p>
             <ul className="mt-6 grid gap-3 sm:grid-cols-2">
               {[
-                ["Гарантия 24 месяца", "На каждую прошивку и работу двигателя после."],
+                ["Гарантия 6 месяцев", "На каждую прошивку и работу двигателя после."],
                 ["Стенд мощности", "Замеры до/после — вы видите реальный результат."],
                 ["Возврат стока", "В любой момент бесплатно вернём заводскую прошивку."],
                 ["Оплата после замера", "Не устраивает — не платите. Так честно."],

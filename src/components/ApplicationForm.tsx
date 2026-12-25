@@ -1,11 +1,11 @@
 import { useState } from "react";
 import { brands } from "@/data/cars";
 import { LegalLink } from "@/components/LegalLink";
-
-const COMPANY_EMAIL = "info@chip-tuning-spb.ru";
+import { submitApplication } from "@/lib/applicationsApi";
 
 export function ApplicationForm() {
-  const [status, setStatus] = useState<"idle" | "sent">("idle");
+  const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+  const [error, setError] = useState("");
   const [form, setForm] = useState({
     name: "", phone: "", brand: "", model: "", generation: "", year: "", engine: "", comment: "", agree: true,
   });
@@ -22,23 +22,31 @@ export function ApplicationForm() {
     setForm(f => ({ ...f, [k]: v }));
   }
 
-  function onSubmit(e: React.FormEvent) {
+  async function onSubmit(e: React.FormEvent) {
     e.preventDefault();
-    if (!form.agree) return;
-    const subject = `Заявка на чип-тюнинг: ${brandObj?.name ?? ""} ${form.model}`.trim();
-    const body = [
-      `Имя: ${form.name}`,
-      `Телефон: ${form.phone}`,
-      `Марка: ${brandObj?.name ?? form.brand}`,
-      `Модель: ${form.model}`,
-      form.generation ? `Поколение: ${form.generation}` : "",
-      `Год выпуска: ${form.year}`,
-      `Двигатель: ${form.engine}`,
-      `Комментарий: ${form.comment}`,
-    ].join("\n");
-    const href = `mailto:${COMPANY_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    window.location.href = href;
-    setStatus("sent");
+    if (!form.agree || status === "sending") return;
+    setStatus("sending");
+    setError("");
+    try {
+      await submitApplication({
+        name: form.name.trim(),
+        phone: form.phone.trim(),
+        brand: form.brand,
+        brandName: brandObj?.name ?? form.brand,
+        model: form.model,
+        generation: form.generation,
+        year: form.year,
+        engine: form.engine,
+        comment: form.comment.trim(),
+      });
+      setStatus("sent");
+      setForm({
+        name: "", phone: "", brand: "", model: "", generation: "", year: "", engine: "", comment: "", agree: true,
+      });
+    } catch (err) {
+      setStatus("error");
+      setError(err instanceof Error ? err.message : "Не удалось отправить заявку");
+    }
   }
 
   return (
@@ -97,12 +105,12 @@ export function ApplicationForm() {
         <span>Отправляя форму, я соглашаюсь с <LegalLink to="/privacy" className="text-primary underline">политикой конфиденциальности</LegalLink> и <LegalLink to="/oferta" className="text-primary underline">офертой</LegalLink>.</span>
       </label>
 
-      <button type="submit" disabled={!form.agree} className="btn-fire mt-5 w-full rounded-xl py-3.5 font-semibold disabled:opacity-50">
-        {status === "sent" ? "Заявка сформирована ✓" : "Отправить заявку"}
+      <button type="submit" disabled={!form.agree || status === "sending"} className="btn-fire mt-5 w-full rounded-xl py-3.5 font-semibold disabled:opacity-50">
+        {status === "sending" ? "Отправляем..." : status === "sent" ? "Заявка отправлена ✓" : "Отправить заявку"}
       </button>
 
       <p className="mt-3 text-center text-xs text-muted-foreground">
-        Заявка будет отправлена на {COMPANY_EMAIL}
+        {status === "error" ? error : "Заявка появится в админке CHIP·POWER"}
       </p>
     </form>
   );

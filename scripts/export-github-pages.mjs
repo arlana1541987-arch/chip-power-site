@@ -12,6 +12,7 @@ const routes = [
   [`${basePath}/`, "index.html"],
   [`${basePath}/oferta`, "oferta/index.html"],
   [`${basePath}/privacy`, "privacy/index.html"],
+  [`${basePath}/admin`, "admin/index.html"],
 ];
 
 const TEXT_EXTENSIONS = new Set([".html", ".js", ".css", ".json", ".txt", ".xml"]);
@@ -33,6 +34,7 @@ function rewriteHtmlPaths(content) {
   // Route links belong in HTML only — rewriting these in JS breaks TanStack Router paths.
   result = result.replace(/(?<!chip-power-site)(?<!\/assets)\/oferta\/?/g, `${basePath}/oferta/`);
   result = result.replace(/(?<!chip-power-site)(?<!\/assets)\/privacy\/?/g, `${basePath}/privacy/`);
+  result = result.replace(/(?<!chip-power-site)(?<!\/assets)\/admin\/?/g, `${basePath}/admin/`);
   result = result.replace(/href="\/#/g, `href="${basePath}/#`);
   result = result.replace(/href="\/"/g, `href="${basePath}/"`);
 

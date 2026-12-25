@@ -1,6 +1,7 @@
 import { useMemo, useState } from "react";
 import type { CarBrand, CarGeneration, CarModel, EnginePrice } from "@/data/cars";
 import { formatRub } from "@/lib/format";
+import { sitePath } from "@/lib/siteBase";
 
 type Step = "model" | "generation" | "engine" | "price";
 
@@ -37,14 +38,25 @@ function isA160CdiW169(generation: CarGeneration | null, engine: EnginePrice | n
 export function MercedesCatalog({
   brand,
   onClose,
+  initialModel,
+  initialGeneration,
+  initialEngine,
 }: {
   brand: CarBrand;
   onClose: () => void;
+  initialModel?: string;
+  initialGeneration?: string;
+  initialEngine?: string;
 }) {
-  const [step, setStep] = useState<Step>("model");
-  const [model, setModel] = useState<CarModel | null>(null);
-  const [generation, setGeneration] = useState<CarGeneration | null>(null);
-  const [engine, setEngine] = useState<EnginePrice | null>(null);
+  const startModel = brand.models.find((item) => item.model === initialModel) ?? null;
+  const startGeneration = startModel?.generations?.find((item) => item.name === initialGeneration) ?? null;
+  const startEngine = startGeneration?.engines.find((item) => item.engine === initialEngine) ?? null;
+  const [step, setStep] = useState<Step>(
+    startEngine ? "price" : startGeneration ? "engine" : startModel ? "generation" : "model",
+  );
+  const [model, setModel] = useState<CarModel | null>(startModel);
+  const [generation, setGeneration] = useState<CarGeneration | null>(startGeneration);
+  const [engine, setEngine] = useState<EnginePrice | null>(startEngine);
   const [stage, setStage] = useState<"stage1" | "stage2">("stage1");
 
   const generations = model?.generations ?? [];
@@ -268,7 +280,7 @@ export function MercedesCatalog({
               </div>
               <div className="mt-3 flex gap-2 md:mt-0">
                 <a
-                  href="#zayavka"
+                  href={sitePath("#zayavka")}
                   onClick={onClose}
                   className="rounded-md bg-red-600 px-4 py-2 text-sm font-semibold text-white"
                 >
